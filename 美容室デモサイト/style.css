@@ -1,0 +1,540 @@
+body {
+  background-image: url(img/background.jpg);
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  font-family:"Hiragino Mincho ProN", serif;
+  margin: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+h2 { 
+  font-size: 2rem; 
+  margin: 6rem 0;
+  text-align: center;
+}
+
+/* =========================
+フェードイン
+========================= */
+.fadein {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fadein.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/*=========================
+ヘッダー
+=========================*/
+
+#header {
+  height: 100svh;
+  position: relative;
+}
+
+/*=========================
+イントロ
+=========================*/
+.intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  z-index: 9999;
+  pointer-events: none;
+  background: black;
+}
+
+.white-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 5;
+  transition: height 1.2s ease, top 1.2s ease, opacity 2s ease;
+}
+
+.logo {
+  opacity: 0;
+  transition: opacity 3s ease ;
+  height: 280px;
+  margin-top: -40px;
+}
+
+.black-fade {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  background: black;
+  z-index: 10; /* 白より上に */
+  transition: opacity 3s ease;
+}
+
+.black-fade.is-black {
+  opacity: 1;
+}
+
+.intro.fadeout .white-band,
+.intro.fadeout .logo {
+  opacity: 0;
+}
+
+/* 中央帯に変形 */
+.intro.compress .white-band {
+  height: 280px;
+  top: calc(50% - 140px);
+}
+
+/*=========================
+その他ヘッダー
+=========================*/
+
+ /* container */
+.main-container {
+  position: relative;  
+  inset: 0;
+  width: 100%;
+  height: auto;
+  
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 0;
+}
+
+.main-container.normal {
+  display: flex;
+  position: relative;
+  inset: auto;
+  height: 100vh;
+}
+
+.main-container.normal .right {
+  position: relative;
+  right: auto;
+  width: 50%;
+  opacity: 1;
+}
+
+.main-container.is-active {
+  opacity: 1;
+}
+
+.main-container.normal .panel{
+  position: relative;
+  height: 100vh;
+}
+
+.main-container.normal .left,
+.main-container.normal .right {
+  position: relative;
+  height: 100vh;
+}
+
+/* panel 共通 */
+.panel {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+/* left：最初は全面 */
+.left {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100svh;
+  inset: 0;
+  left: 0;
+  transition: width 1.2s ease, background-position 8s ease;
+}
+
+.salonview {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  min-height: 120%;
+  transition: transform 10s ease;
+}
+
+/* パン */
+.left.pan .salonview {
+  transform: translateY(60%);
+}
+
+.main-container.split .salonview {
+  transition: none;
+  transform: translateY(35%);
+}
+
+/* right：最初は非表示 */
+.right {
+  display:flex;
+  flex-direction: column;
+  position: absolute;
+  align-items: center;
+  justify-content: center;
+  right: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+  z-index: 1;
+  
+}
+
+/* split 後 */
+.main-container.split .left {
+  width: 50%;
+}
+
+.main-container.split .right {
+  opacity: 1;
+}
+
+.header-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.phone-number p {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.header-container a,.header-list li a {
+  color: black;
+  text-decoration: none;
+}
+
+.salon-logo img{
+  height: 15rem;
+}
+
+.reserve {
+  display:flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.reserve p {
+  font-size: 1.7rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+
+}
+
+.reserve p:nth-child(3),
+.reserve p:nth-child(4) {
+  font-size: 1rem;
+}
+
+.address {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.address-detail p{
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin : 1rem;
+  line-height: 1.6;
+}
+
+.header-list{ 
+  display: flex;
+  flex-direction: row;
+}
+
+.navmenu {
+  display: flex;
+  flex-direction: column;  
+}
+
+.nav-header {
+  position: absolute;   /* 初期は headerの右側に見せる */
+  top: 50%;
+  right: 10%;
+  transform: translateY(-50%);
+  transition: all 0.5s ease;
+  isolation: isolate;
+}
+
+/* 通常時はTOP非表示 */
+.nav-header li {
+  display: none;
+}
+
+/* compact時だけ表示 */
+body.compact .nav-header li {
+  display: block;
+}
+
+body.compact .main-container {
+  position: relative;
+  height: auto;
+}
+
+.header-list li {
+  transition: opacity 0.3s ease;
+  opacity: 0.5;
+}
+
+.header-list li:hover {
+  opacity: 1;
+}
+
+body.compact .nav-header {
+  position: fixed;
+  top: 25px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1.2rem;
+  padding: 0.7rem 0;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transform: none;
+  backdrop-filter: blur(6px);
+  z-index: 999999;
+  opacity: 0.7;
+}
+
+body.compact .navmenu li a {
+  font-size: 1.2rem;
+}
+
+/* ===== 回転を元の立体支点方式に戻す ===== */
+
+.flip-card {
+  position: relative;
+  width: 12em;
+  height: 3em;
+  perspective: 1000px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.flip-card a {
+  text-decoration: none;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  backface-visibility: hidden;
+  transition: transform 0.6s ease;
+  transform-origin: 0 50% -1.5rem; /* ← 元の支点 */
+}
+
+/* 最初は英語表示 */
+.flip-front {
+  transform: rotateX(-90deg);
+}
+
+.flip-back {
+  transform: rotateX(0deg);
+}
+
+/* ホバーでコロンと回転 */
+.flip-card:hover .flip-front {
+  transform: rotateX(0deg);
+}
+
+.flip-card:hover .flip-back {
+  transform: rotateX(90deg);
+}
+
+/* ----------------------
+アバウト
+----------------------*/
+#ABOUT {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  width:100%;
+  height: 100svh;
+  color:black;
+  font-weight:bold;
+  padding-top: 6rem;
+}
+
+#ABOUT h2 {
+  margin: 0 0 3.5rem 0;
+}
+
+.message {
+  flex: unset;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* 文章だけ中央 */
+  font-size: 2.1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.message p:first-child {
+  font-size: 3.5rem;
+  margin-bottom: 1.1rem;
+}
+
+/* ----------------------
+メニュー
+----------------------*/
+#MENU {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+  font-size: 1.5rem;
+}
+
+.menu-list dl {
+  display: table;
+  width: 70%;
+  border: solid #e4e4e4;
+  border-width: 1.5px 0;
+  margin: 0 auto;
+}
+
+.menu-list dt{
+  display: table-cell;
+  padding:0.4rem;
+}
+
+.menu-list dd{
+  text-align: right;
+  display: table-cell;
+  padding:0.4rem;
+}
+
+.menu-list dd:after{
+  display: inline-block;
+  content: "";
+  width: 1em;
+  font-size: 0.7em;
+}
+
+.menu-list dd.from:after {
+  content: "〜";
+}
+
+.notes{
+  width: 70%;
+  font-size: 1rem;
+  margin: 0 auto;
+  font-family:"Yu Mincho", "YuMincho";
+}
+
+/* ----------------------
+スタッフ
+----------------------*/
+#STAFF {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  width:100%;
+  min-height: 100svh;
+}
+
+#STAFF h2 {
+  margin: 6rem 0 3rem 0;
+}
+
+.staff-photo {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 70px;
+}
+
+.staff-photo:hover .staff-info {
+  transform: scale(0.95);
+  opacity: 0.7;
+}
+
+.staff-info {
+  display: flex;
+  position: relative;
+  align-items: center; 
+  background-color: black;
+  width: 43%;
+  height: 23.2rem;
+  margin: 1.5rem;
+  padding: 1.2rem;
+  border-radius: 0.9rem;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.staff-photo .staff-info:hover {
+  transform: scale(1.08);
+  opacity: 1;
+  z-index: 2;
+}
+
+.staff-info img {
+  height: 23.2rem;
+  border-radius: 15px;
+  object-fit: scale-down;
+}
+
+.info p {
+  color: whitesmoke;
+  font-size: 1.5rem;
+  margin: 0 0 1.25rem 1.25rem;
+  font-weight: bold;
+}
+
+.info p:first-child,
+.info p:nth-child(3),
+.info p:nth-child(5) {
+  font-size: 1.25rem;
+  margin: 0 0 8px 0;
+}
+
+/*----------------------
+フッター
+--------------------- */
+.footer {
+  display: flex;
+  width: 100%;
+  height: 2rem;
+  background-color: white;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.6;
+}

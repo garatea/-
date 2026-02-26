@@ -1,0 +1,149 @@
+@media screen and (max-width: 600px) {
+
+  html { font-size: 14px; }
+
+  #header {
+    position: static;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo {
+    height: 180px;
+    margin-top: -20px;
+  }
+
+  .intro.compress .white-band {
+    height: 180px;
+    top: calc(50% - 90px);
+  }
+
+  /* パネル縦並び */
+  .main-container {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+  }
+
+  .panel {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .left, .right {
+    width: 100%;
+    height: auto;
+  }
+
+  .right {
+    position: static !important;
+    height: auto !important;
+  }
+
+  .salonview {
+    min-height: auto !important;
+    height: auto !important;
+    transform: none !important;
+  }
+
+
+  /* Google Map */
+  .map iframe {
+    width: 100%;
+    height: 220px;
+  }
+
+  .address {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* ナビ */
+  body.compact .nav-header {
+    right: 10px;
+    top: 10px;
+    padding: 0.5rem;
+    gap: 0.8rem;
+  }
+
+  .nav-header li {
+    display: block !important;
+  }
+
+
+  .flip-card {
+    width: 9em;
+    height: 2.5em;
+    font-size: 1.2rem;
+  }
+
+  /* 文字サイズ */
+  .reserve p { font-size: 1.2rem; }
+  .reserve p:nth-child(3),
+  .reserve p:nth-child(4) { font-size: 0.9rem; }
+  .address-detail p { font-size: 1rem; }
+
+  .staff-photo {
+    padding: 20px;
+  }
+
+  .staff-info {
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .staff-info img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .info p {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+  }
+}
+
+@media (max-width: 900px) {
+
+  .panel {
+    position: static !important;
+    top: auto;
+    height: auto;
+  }
+
+
+
+  .main-container.normal {
+    flex-direction: column;
+    height: auto;
+  }
+}
+
+@media (min-width: 901px) {
+  .nav-header {
+    position: fixed;
+    top: 25px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 0.7rem 0;
+    background: rgba(255,255,255,0.95);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    backdrop-filter: blur(6px);
+  }
+
+  .nav-header li {
+    display: none;
+  }
+}
